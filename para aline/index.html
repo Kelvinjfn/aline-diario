@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelvin - Diário da Aline</title>
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+
+margin:0;
+font-family:Segoe UI, Arial;
+
+background:#050505;
+
+color:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+min-height:100vh;
+
+padding:10px;
+
+}
+
+.container{
+
+width:100%;
+max-width:500px;
+
+background:#0f0f0f;
+
+border-radius:18px;
+
+box-shadow:0 0 40px rgba(0,0,0,0.9);
+
+padding:20px;
+
+border:1px solid #1f1f1f;
+
+display:flex;
+
+flex-direction:column;
+
+height:90vh;
+
+}
+
+.header{
+
+text-align:center;
+
+}
+
+.robot{
+
+font-size:60px;
+
+animation:flutuar 3s infinite ease-in-out;
+
+}
+
+@keyframes flutuar{
+
+0%{transform:translateY(0)}
+
+50%{transform:translateY(-8px)}
+
+100%{transform:translateY(0)}
+
+}
+
+.title{
+
+color:#66d9ff;
+
+font-size:22px;
+
+margin-top:5px;
+
+}
+
+.subtitle{
+
+font-size:12px;
+
+color:#888;
+
+}
+
+.chat{
+
+flex:1;
+
+background:#070707;
+
+overflow-y:auto;
+
+border-radius:10px;
+
+padding:12px;
+
+margin-top:10px;
+
+border:1px solid #151515;
+
+font-size:15px;
+
+}
+
+.msg{
+
+margin:8px 0;
+
+line-height:1.4;
+
+}
+
+.aline{
+
+color:#ff9ac7;
+
+}
+
+.kelvin{
+
+color:#7fd8ff;
+
+}
+
+.input-area{
+
+display:flex;
+
+margin-top:10px;
+
+}
+
+input{
+
+flex:1;
+
+padding:12px;
+
+border:none;
+
+border-radius:10px;
+
+background:#151515;
+
+color:white;
+
+outline:none;
+
+font-size:15px;
+
+}
+
+button{
+
+margin-left:5px;
+
+padding:12px 16px;
+
+border:none;
+
+border-radius:10px;
+
+background:#66d9ff;
+
+cursor:pointer;
+
+font-weight:bold;
+
+font-size:14px;
+
+}
+
+button:hover{
+
+background:#47bfe8;
+
+}
+
+.actions{
+
+margin-top:8px;
+
+display:flex;
+
+justify-content:flex-end;
+
+}
+
+.clear{
+
+background:#222;
+
+color:#aaa;
+
+}
+
+.clear:hover{
+
+background:#333;
+
+}
+
+.footer{
+
+text-align:center;
+
+font-size:11px;
+
+color:#555;
+
+margin-top:8px;
+
+}
+
+/* ajustes extra para telas pequenas */
+
+@media (max-width:500px){
+
+.robot{
+
+font-size:50px;
+
+}
+
+.title{
+
+font-size:20px;
+
+}
+
+.chat{
+
+font-size:14px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="header">
+
+<div class="robot">🤖</div>
+
+<div class="title">Kelvin</div>
+
+<div class="subtitle">Diário secreto de Aline</div>
+
+</div>
+
+<div class="chat" id="chat"></div>
+
+<div class="input-area">
+
+<input id="input" placeholder="Conte seu segredo..." />
+
+<button onclick="enviar()">Enviar</button>
+
+</div>
+
+<div class="actions">
+
+<button class="clear" onclick="limpar()">Apagar diário</button>
+
+</div>
+
+<div class="footer">
+
+Kelvin protege os segredos de Aline
+
+</div>
+
+</div>
+
+<script>
+
+let chat = document.getElementById("chat")
+
+function carregar(){
+
+let dados = localStorage.getItem("diarioAline")
+
+if(dados){
+
+chat.innerHTML = dados
+
+}
+
+if(chat.innerHTML.trim()===""){
+
+mensagemKelvin("Olá Aline. Pode confiar em mim. Este é seu diário secreto.")
+
+}
+
+}
+
+function salvar(){
+
+localStorage.setItem("diarioAline", chat.innerHTML)
+
+}
+
+function enviar(){
+
+let input = document.getElementById("input")
+
+let texto = input.value.trim()
+
+if(texto==="") return
+
+let msg = document.createElement("div")
+
+msg.className="msg aline"
+
+msg.innerText="Aline: "+texto
+
+chat.appendChild(msg)
+
+input.value=""
+
+respostaKelvin()
+
+chat.scrollTop = chat.scrollHeight
+
+salvar()
+
+}
+
+function respostaKelvin(){
+
+let texto="Kelvin: Seu segredo foi ouvido e será esquecido. Fez bem desabafar. Kelvin vai te proteger dos demônios."
+
+let msg = document.createElement("div")
+
+msg.className="msg kelvin"
+
+chat.appendChild(msg)
+
+let i=0
+
+let intervalo=setInterval(()=>{
+
+msg.innerText=texto.substring(0,i)
+
+i++
+
+if(i>texto.length){
+
+clearInterval(intervalo)
+
+salvar()
+
+}
+
+chat.scrollTop = chat.scrollHeight
+
+},25)
+
+}
+
+function mensagemKelvin(txt){
+
+let msg = document.createElement("div")
+
+msg.className="msg kelvin"
+
+msg.innerText="Kelvin: "+txt
+
+chat.appendChild(msg)
+
+salvar()
+
+}
+
+function limpar(){
+
+if(confirm("Apagar todos os segredos do diário?")){
+
+localStorage.removeItem("diarioAline")
+
+chat.innerHTML=""
+
+mensagemKelvin("Os segredos foram apagados. Pode começar novamente, Aline.")
+
+}
+
+}
+
+carregar()
+
+</script>
+
+</body>
+
+</html>
